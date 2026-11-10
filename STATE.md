@@ -9,6 +9,7 @@ metadata:
 
 **计划**：工作区 kindle-today-plan.md · **Mac 中枢**：/Users/a1-6/kindle-today/（README 运维手册 · check.py 一键体检 14 项）
 **App ID**：com.kindle.today · 启动书《今日》在图书馆 · 手机端 http://192.168.15.201:18867/add.html（同 Wi-Fi）
+**仓库**：https://github.com/cpufreestyle/kindle-today（private）· tokens.json 已 gitignore
 
 ## 已交付（2026-11-08/09，全部实测）
 
