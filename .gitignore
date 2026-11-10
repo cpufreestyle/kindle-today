@@ -1,0 +1,10 @@
+# OAuth credentials — NEVER commit
+tokens.json
+tokens.json.new
+
+# runtime state
+doneq/*
+!doneq/.gitkeep
+__pycache__/
+*.pyc
+*.log
