@@ -181,16 +181,14 @@ CSS = (
     '.pbar{clear:both;border:2px solid #000;border-radius:6px;height:7px;margin:0 0 8px 0;overflow:hidden}'
     '.pfill{height:100%;background:#000;width:0}'
     '.sec{clear:both;font-size:20px;font-weight:bold;margin:9px 0 2px 0;border-top:2px solid #000;padding-top:6px}'
-    '.row{clear:both;position:relative;padding:8px 100px 8px 36px;min-height:34px;line-height:1.3}'
-    '.row.todo{padding-right:48px}'
-    '.row.hasdue{padding-right:124px}'
+    '.row{clear:both;position:relative;padding:8px 48px 8px 36px;min-height:34px;line-height:1.3}'
     '.tag{position:absolute;left:0;top:9px;border:2px solid #000;border-radius:5px;padding:0 4px;font-size:14px;font-weight:bold;line-height:19px}'
     '.name{font-size:23px;word-break:break-all}'
     '.name.bold{font-weight:bold}'
-    '.due{position:absolute;right:50px;top:10px;font-size:14px;border:2px solid #000;border-radius:6px;padding:0 5px;line-height:20px;white-space:nowrap}'
+    '.due{display:inline-block;border:2px solid #000;border-radius:6px;padding:0 6px;margin-left:8px;white-space:nowrap}'
     '.due.hot{font-weight:bold}'
     '.due.warn{background:#000;color:#fff;font-weight:bold}'
-    '.streak{position:absolute;right:50px;top:9px;font-size:14px;border:2px solid #000;border-radius:6px;padding:0 5px;line-height:20px;white-space:nowrap}'
+    '.streak{display:inline-block;border:2px solid #000;border-radius:6px;padding:0 6px;margin-left:8px;white-space:nowrap}'
     '.chk{position:absolute;right:0;top:5px;width:32px;height:32px;border:2px solid #000;border-radius:50%;font-size:18px;line-height:30px;text-align:center}'
     '.done .chk{background:#000;color:#fff}'
     '.done .name{color:#444;text-decoration:line-through}'
@@ -201,12 +199,6 @@ CSS = (
     '#cols{overflow:hidden;clear:both}'
     '#colL{float:left;width:200px}'
     '#colR{float:left;width:374px;margin-left:10px}'
-    '#colL .row{padding:8px 84px 8px 0;min-height:32px}'
-    '#colL .name{font-size:19px}'
-    '#colL .streak{right:42px;top:10px;font-size:13px;padding:0 4px;line-height:18px}'
-    '#colL .chk{width:28px;height:28px;top:5px;font-size:17px;line-height:26px}'
-    '#colR .row{padding:8px 116px 8px 36px}'
-    '#colR .name{font-size:22px}'
 )
 def render():
     now = datetime.datetime.now()
@@ -221,7 +213,27 @@ def render():
     p.append('<!DOCTYPE html><html><head><meta charset="utf-8">')
     p.append('<meta http-equiv="X-UA-Compatible" content="IE=edge">')
     p.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
-    p.append('<title>今日</title><style>' + CSS + '</style></head><body>')
+    n_max = max(len(hab), len(shown), 1)
+    fs = max(17, min(34, int(196 / n_max)))
+    fs_l = max(15, int(fs * 0.85))
+    fs_s = max(11, int(fs * 0.62))
+    chk_r = int(fs * 1.45)
+    chk_l = max(24, int(fs_l * 1.4))
+    ov = ('<style>'
+          '.name,#colR .name{font-size:' + str(fs) + 'px}'
+          '#colL .name{font-size:' + str(fs_l) + 'px}'
+          '.sec{font-size:' + str(int(fs * 0.85)) + 'px}'
+          '.meta{font-size:' + str(fs_s) + 'px}'
+          '.stat .n{font-size:' + str(int(fs * 1.2)) + 'px}'
+          '.tag{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px;top:' + str(max(4, int(fs * 0.25))) + 'px}'
+          '.due,.streak{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px}'
+          '.chk{width:' + str(chk_r) + 'px;height:' + str(chk_r) + 'px;line-height:' + str(chk_r - 4) + 'px;font-size:' + str(int(chk_r * 0.55)) + 'px;top:' + str(max(3, int(fs * 0.2))) + 'px}'
+          '#colL .chk{width:' + str(chk_l) + 'px;height:' + str(chk_l) + 'px;line-height:' + str(chk_l - 4) + 'px;font-size:' + str(int(chk_l * 0.55)) + 'px}'
+          '.row.todo{padding-right:' + str(chk_r + 14) + 'px}'
+          '#colL .row{padding-right:' + str(chk_l + 14) + 'px}'
+          '.row{padding-top:' + str(max(6, int(fs * 0.3))) + 'px;padding-bottom:' + str(max(6, int(fs * 0.3))) + 'px}'
+          '</style>')
+    p.append('<title>今日</title><style>' + CSS + ov + '</style></head><body>')
     p.append('<div class="meta">' + dateline + ' · 同步 ' + tstr + '</div>')
     p.append('<div class="stats">')
     p.append('<div class="stat"><div class="n" id="s-todo">' + str(len(rows)) + '</div><div class="t">待办</div></div>')
@@ -233,8 +245,8 @@ def render():
     p.append('<div id="colL"><div class="sec">✎ 习惯</div>')
     for name in hab:
         p.append('<div class="row habit" data-habit="' + html.escape(name) + '">' +
-                 '<div class="name">' + html.escape(name) + '</div>' +
-                 '<div class="streak">…</div>' +
+                 '<div class="name">' + html.escape(name) +
+                 '<span class="streak">…</span></div>' +
                  '<div class="chk"></div></div>')
     p.append('</div>')
     p.append('<div id="colR"><div class="sec">☑ 待办（' + str(len(rows)) + '）</div>')
@@ -242,19 +254,14 @@ def render():
         p.append('<div class="empty">今天没有待办 · 手机端 add.html 可添加</div>')
     for r in shown:
         hd = human_due(r['due'])
-        dcls = 'due'
-        if hd.startswith('⚠'):
-            dcls = 'due warn'
-        elif hd == '今天':
-            dcls = 'due hot'
         nmcls = 'name bold' if hd.startswith('⚠') else 'name'
-        rowcls = 'row todo hasdue' if hd else 'row todo'
-        p.append('<div class="' + rowcls + '" data-id="' + html.escape(r['id'], quote=True) +
+        dcls = 'due warn' if hd.startswith('⚠') else ('due hot' if hd == '今天' else 'due')
+        due_html = ('<span class="' + dcls + '">' + html.escape(hd) + '</span>') if hd else ''
+        p.append('<div class="row todo" data-id="' + html.escape(r['id'], quote=True) +
                  '" data-list="' + html.escape(r['list'], quote=True) +
                  '" data-source="' + r['source'] + '">' +
                  '<div class="tag">' + r['source'] + '</div>' +
-                 '<div class="' + nmcls + '">' + html.escape(r['name']) + '</div>' +
-                 ('<div class="' + dcls + '">' + html.escape(hd) + '</div>' if hd else '') +
+                 '<div class="' + nmcls + '">' + html.escape(r['name']) + due_html + '</div>' +
                  '<div class="chk"></div></div>')
     p.append('<div id="arch"></div>')
     if extra > 0:
