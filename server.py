@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 BASE = '/Users/a1-6/kindle-today'
 DONEQ = os.path.join(BASE, 'doneq')
 PORT = 18867
-MAX_TODO = 14
+MAX_TODO = 12
 TSV = '/tmp/kindle-reminders.tsv'
 CLOUD = '/tmp/kindle-todo-cloud.json'
 HABITS = os.path.join(BASE, 'habits.json')
@@ -214,7 +214,10 @@ def render():
     p.append('<meta http-equiv="X-UA-Compatible" content="IE=edge">')
     p.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
     n_max = max(len(hab), len(shown), 1)
-    fs = max(17, min(34, int(196 / n_max)))
+    rows_budget = max(200, 565 - 240)
+    row_h = max(40, rows_budget // n_max)
+    fs = max(17, min(38, int(row_h / 1.9)))
+    pad = max(6, int((row_h - fs * 1.3) / 2))
     fs_l = max(15, int(fs * 0.85))
     fs_s = max(11, int(fs * 0.62))
     chk_r = int(fs * 1.45)
@@ -231,7 +234,7 @@ def render():
           '#colL .chk{width:' + str(chk_l) + 'px;height:' + str(chk_l) + 'px;line-height:' + str(chk_l - 4) + 'px;font-size:' + str(int(chk_l * 0.55)) + 'px}'
           '.row.todo{padding-right:' + str(chk_r + 14) + 'px}'
           '#colL .row{padding-right:' + str(chk_l + 14) + 'px}'
-          '.row{padding-top:' + str(max(6, int(fs * 0.3))) + 'px;padding-bottom:' + str(max(6, int(fs * 0.3))) + 'px}'
+          '.row{padding-top:' + str(pad) + 'px;padding-bottom:' + str(pad) + 'px}'
           '</style>')
     p.append('<title>今日</title><style>' + CSS + ov + '</style></head><body>')
     p.append('<div class="meta">' + dateline + ' · 同步 ' + tstr + '</div>')
