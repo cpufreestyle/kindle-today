@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 BASE = '/Users/a1-6/kindle-today'
 DONEQ = os.path.join(BASE, 'doneq')
 PORT = 18867
-MAX_TODO = 8
+MAX_TODO = 20
 TSV = '/tmp/kindle-reminders.tsv'
 CLOUD = '/tmp/kindle-todo-cloud.json'
 HABITS = os.path.join(BASE, 'habits.json')
@@ -171,30 +171,33 @@ _ADD_PAGE = ('<!DOCTYPE html><html><head><meta charset="utf-8">'
 
 WEEK = '一二三四五六日'
 CSS = (
-    'body{background:#fff;color:#000;font-family:sans-serif;margin:10px;font-size:24px;-webkit-user-select:none;user-select:none}'
-    '.meta{font-size:18px;color:#444;margin:2px 0 10px 0;font-weight:bold}'
-    '.stats{display:flex;gap:10px;margin:6px 0 12px 0}'
-    '.stat{flex:1;border:2px solid #000;border-radius:14px;padding:10px 4px;text-align:center}'
-    '.stat .n{font-size:26px;font-weight:bold}'
-    '.stat .t{font-size:15px;color:#444;margin-top:2px}'
-    '.sec{font-size:21px;font-weight:bold;margin:12px 0 4px 0;border-top:2px solid #000;padding-top:10px}'
-    '.row{display:flex;align-items:center;padding:14px 2px;min-height:52px}'
-    '.tag{border:2px solid #000;border-radius:6px;padding:0 5px;margin-right:10px;font-size:14px;font-weight:bold;flex-shrink:0}'
-    '.name{flex:1;font-size:24px;line-height:1.25;word-break:break-all}'
-    '.due{font-size:15px;color:#000;margin-left:8px;flex-shrink:0;border:2px solid #000;border-radius:8px;padding:1px 7px;white-space:nowrap}'
+    'body{background:#fff;color:#000;font-family:sans-serif;margin:8px;font-size:19px;-webkit-user-select:none;user-select:none}'
+    '.meta{font-size:15px;color:#444;margin:2px 0 6px 0;font-weight:bold}'
+    '.stats{overflow:hidden;margin:4px 0 8px 0}'
+    '.stat{float:left;width:31.3%;margin-right:3%;border:2px solid #000;border-radius:12px;padding:6px 2px;text-align:center}'
+    '.stat.last{margin-right:0}'
+    '.stat .n{font-size:22px;font-weight:bold}'
+    '.stat .t{font-size:12px;color:#444;margin-top:1px}'
+    '.pbar{clear:both;border:2px solid #000;border-radius:6px;height:7px;margin:0 0 8px 0;overflow:hidden}'
+    '.pfill{height:100%;background:#000;width:0}'
+    '.sec{clear:both;font-size:17px;font-weight:bold;margin:9px 0 2px 0;border-top:2px solid #000;padding-top:6px}'
+    '.row{clear:both;position:relative;padding:7px 100px 7px 36px;min-height:30px;line-height:1.3}'
+    '.row.todo{padding-right:46px}'
+    '.row.hasdue{padding-right:118px}'
+    '.tag{position:absolute;left:0;top:7px;border:2px solid #000;border-radius:5px;padding:0 4px;font-size:12px;font-weight:bold;line-height:17px}'
+    '.name{font-size:20px;word-break:break-all}'
+    '.name.bold{font-weight:bold}'
+    '.due{position:absolute;right:46px;top:7px;font-size:12px;border:2px solid #000;border-radius:6px;padding:0 5px;line-height:17px;white-space:nowrap}'
     '.due.hot{font-weight:bold}'
     '.due.warn{background:#000;color:#fff;font-weight:bold}'
-    '.chk{width:36px;height:36px;border:2px solid #000;border-radius:50%;font-size:22px;line-height:34px;text-align:center;margin-left:10px;flex-shrink:0}'
+    '.streak{position:absolute;right:46px;top:6px;font-size:12px;border:2px solid #000;border-radius:6px;padding:0 5px;line-height:17px;white-space:nowrap}'
+    '.chk{position:absolute;right:0;top:4px;width:28px;height:28px;border:2px solid #000;border-radius:50%;font-size:16px;line-height:26px;text-align:center}'
     '.done .chk{background:#000;color:#fff}'
-    '.streak{font-size:15px;color:#000;margin-left:8px;flex-shrink:0;white-space:nowrap;border:2px solid #000;border-radius:8px;padding:1px 7px}'
-    '.pbar{height:8px;border:2px solid #000;border-radius:6px;margin:0 0 12px 0;overflow:hidden}'
-    '.pfill{height:100%;background:#000;width:0}'
     '.done .name{color:#444;text-decoration:line-through}'
-    '.name.bold{font-weight:bold}'
-    '.empty{font-size:21px;color:#444;padding:18px 2px}'
-    '.more{font-size:19px;color:#444;padding:8px 2px}'
-    'footer{border-top:2px solid #000;margin-top:10px;padding-top:8px;display:flex;align-items:center;justify-content:flex-end}'
-    '#rf{font-size:20px;padding:8px 18px;background:#fff;color:#000;border:2px solid #000;border-radius:10px}'
+    '.empty{clear:both;font-size:16px;color:#444;padding:12px 2px}'
+    '.more{clear:both;font-size:14px;color:#444;padding:5px 2px}'
+    'footer{clear:both;border-top:2px solid #000;margin-top:8px;padding-top:6px;text-align:right}'
+    '#rf{font-size:15px;padding:5px 14px;background:#fff;color:#000;border:2px solid #000;border-radius:8px}'
 )
 def render():
     now = datetime.datetime.now()
@@ -214,7 +217,7 @@ def render():
     p.append('<div class="stats">')
     p.append('<div class="stat"><div class="n" id="s-todo">' + str(len(rows)) + '</div><div class="t">待办</div></div>')
     p.append('<div class="stat"><div class="n" id="s-hab">…</div><div class="t">习惯</div></div>')
-    p.append('<div class="stat"><div class="n" id="s-done">…</div><div class="t">已完成</div></div>')
+    p.append('<div class="stat last"><div class="n" id="s-done">…</div><div class="t">已完成</div></div>')
     p.append('</div>')
     p.append('<div class="pbar"><div class="pfill" id="pfill"></div></div>')
     p.append('<div class="sec">✎ 习惯</div>')
@@ -234,7 +237,8 @@ def render():
         elif hd == '今天':
             dcls = 'due hot'
         nmcls = 'name bold' if hd.startswith('⚠') else 'name'
-        p.append('<div class="row todo" data-id="' + html.escape(r['id'], quote=True) +
+        rowcls = 'row todo hasdue' if hd else 'row todo'
+        p.append('<div class="' + rowcls + '" data-id="' + html.escape(r['id'], quote=True) +
                  '" data-list="' + html.escape(r['list'], quote=True) +
                  '" data-source="' + r['source'] + '">' +
                  '<div class="tag">' + r['source'] + '</div>' +
