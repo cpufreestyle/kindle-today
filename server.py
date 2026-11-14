@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 BASE = '/Users/a1-6/kindle-today'
 DONEQ = os.path.join(BASE, 'doneq')
 PORT = 18867
-MAX_TODO = 20
+MAX_TODO = 14
 TSV = '/tmp/kindle-reminders.tsv'
 CLOUD = '/tmp/kindle-todo-cloud.json'
 HABITS = os.path.join(BASE, 'habits.json')
@@ -198,6 +198,15 @@ CSS = (
     '.more{clear:both;font-size:14px;color:#444;padding:5px 2px}'
     'footer{clear:both;border-top:2px solid #000;margin-top:8px;padding-top:6px;text-align:right}'
     '#rf{font-size:15px;padding:5px 14px;background:#fff;color:#000;border:2px solid #000;border-radius:8px}'
+    '#cols{overflow:hidden;clear:both}'
+    '#colL{float:left;width:196px}'
+    '#colR{float:left;width:378px;margin-left:10px}'
+    '#colL .row{padding:7px 78px 7px 0;min-height:28px}'
+    '#colL .name{font-size:17px}'
+    '#colL .streak{right:38px;top:7px;font-size:11px;padding:0 4px}'
+    '#colL .chk{width:26px;height:26px;top:4px;font-size:15px;line-height:24px}'
+    '#colR .row{padding:7px 108px 7px 34px}'
+    '#colR .name{font-size:19px}'
 )
 def render():
     now = datetime.datetime.now()
@@ -220,13 +229,15 @@ def render():
     p.append('<div class="stat last"><div class="n" id="s-done">…</div><div class="t">已完成</div></div>')
     p.append('</div>')
     p.append('<div class="pbar"><div class="pfill" id="pfill"></div></div>')
-    p.append('<div class="sec">✎ 习惯</div>')
+    p.append('<div id="cols">')
+    p.append('<div id="colL"><div class="sec">✎ 习惯</div>')
     for name in hab:
         p.append('<div class="row habit" data-habit="' + html.escape(name) + '">' +
                  '<div class="name">' + html.escape(name) + '</div>' +
                  '<div class="streak">…</div>' +
                  '<div class="chk"></div></div>')
-    p.append('<div class="sec">☑ 待办（' + str(len(rows)) + '）</div>')
+    p.append('</div>')
+    p.append('<div id="colR"><div class="sec">☑ 待办（' + str(len(rows)) + '）</div>')
     if not shown:
         p.append('<div class="empty">今天没有待办 · 手机端 add.html 可添加</div>')
     for r in shown:
@@ -248,6 +259,7 @@ def render():
     p.append('<div id="arch"></div>')
     if extra > 0:
         p.append('<div class="more">还有 %d 条未显示（去手机端看全部）</div>' % extra)
+    p.append('</div></div>')
     p.append('<footer><button id="rf">刷新</button></footer>')
     p.append('<script src="js/polyfill.min.js"></script><script src="js/jquery.js"></script>')
     p.append('<script src="script.js"></script></body></html>')
