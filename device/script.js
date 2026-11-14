@@ -55,7 +55,7 @@ $(function () {
       appId: 'com.kindle.today',
       topNavBar: {
         template: 'title',
-        title: '今日',
+        title: '今日毕',
         buttons: [{ id: 'KPP_CLOSE', state: 'enabled', handling: 'system' }]
       },
       systemMenu: {

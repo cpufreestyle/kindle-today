@@ -236,7 +236,7 @@ def render():
           '#colL .row{padding-right:' + str(chk_l + 14) + 'px}'
           '.row{padding-top:' + str(pad) + 'px;padding-bottom:' + str(pad) + 'px}'
           '</style>')
-    p.append('<title>今日</title><style>' + CSS + ov + '</style></head><body>')
+    p.append('<title>今日毕</title><style>' + CSS + ov + '</style></head><body>')
     p.append('<div class="meta">' + dateline + ' · 同步 ' + tstr + '</div>')
     p.append('<div class="stats">')
     p.append('<div class="stat"><div class="n" id="s-todo">' + str(len(rows)) + '</div><div class="t">待办</div></div>')
@@ -297,7 +297,7 @@ def draw_ss():
 
     now = datetime.datetime.now()
     today_iso = datetime.date.today().isoformat()
-    dr.text((60, 60), '今日', font=F(72), fill='#000000')
+    dr.text((60, 60), '今日毕', font=F(72), fill='#000000')
     dr.text((60, 170), '%d月%d日 周%s' % (now.month, now.day, WEEK[now.weekday()]), font=F(40), fill='#444444')
     dr.line((60, 245, 1012, 245), fill='#000000', width=3)
     dr.text((60, 285), '待办', font=F(44), fill='#000000')

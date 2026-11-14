@@ -1,14 +1,14 @@
 ---
 name: kindle-today-app-state
-description: Kindle「今日」应用——全功能交付态：三源待办+习惯打卡+屏保联动+手机端+体检，唯微软源待 Azure client_id
+description: Kindle「今日毕」应用——全功能交付态：三源待办+习惯打卡+屏保联动+手机端+体检，唯微软源待 Azure client_id
 metadata:
   type: project
 ---
 
-# Kindle「今日」应用实施进度
+# Kindle「今日毕」应用实施进度
 
 **计划**：工作区 kindle-today-plan.md · **Mac 中枢**：/Users/a1-6/kindle-today/（README 运维手册 · check.py 一键体检 14 项）
-**App ID**：com.kindle.today · 启动书《今日》在图书馆 · 手机端 http://192.168.15.201:18867/add.html（同 Wi-Fi）
+**App ID**：com.kindle.today · 显示名「今日毕」（今日事今日毕）· 启动书《今日毕》在图书馆 · 手机端 http://192.168.15.201:18867/add.html（同 Wi-Fi）
 **仓库**：https://github.com/cpufreestyle/kindle-today（private）· tokens.json 已 gitignore
 
 ## 已交付（2026-11-08/09，全部实测）
