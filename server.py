@@ -174,7 +174,7 @@ CSS = (
     'body{background:#fff;color:#000;font-family:sans-serif;margin:8px;font-size:21px;-webkit-user-select:none;user-select:none}'
     '.meta{font-size:17px;color:#444;margin:2px 0 6px 0;font-weight:bold}'
     '.stats{overflow:hidden;margin:4px 0 8px 0}'
-    '.stat{float:left;width:31.3%;margin-right:3%;border:2px solid #000;border-radius:12px;padding:7px 2px;text-align:center}'
+    '.stat{float:left;width:32%;margin-right:2%;border:2px solid #000;border-radius:12px;padding:7px 2px;text-align:center;box-sizing:border-box}'
     '.stat.last{margin-right:0}'
     '.stat .n{font-size:25px;font-weight:bold}'
     '.stat .t{font-size:14px;color:#444;margin-top:1px}'
@@ -197,8 +197,8 @@ CSS = (
     'footer{clear:both;border-top:2px solid #000;margin-top:8px;padding-top:6px;text-align:right}'
     '#rf{font-size:17px;padding:6px 16px;background:#fff;color:#000;border:2px solid #000;border-radius:8px}'
     '#cols{overflow:hidden;clear:both}'
-    '#colL{float:left;width:200px}'
-    '#colR{float:left;width:374px;margin-left:10px}'
+    '#colL{float:left;width:26%}'
+    '#colR{float:left;width:69%;margin-left:2%}'
 )
 def render():
     now = datetime.datetime.now()
@@ -214,10 +214,10 @@ def render():
     p.append('<meta http-equiv="X-UA-Compatible" content="IE=edge">')
     p.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
     n_max = max(len(hab), len(shown), 1)
-    rows_budget = max(200, 565 - 240)
-    row_h = max(40, rows_budget // n_max)
+    rows_budget = max(300, 1180 - 170)
+    row_h = max(44, rows_budget // n_max)
     fs = max(17, min(38, int(row_h / 1.9)))
-    pad = max(6, int((row_h - fs * 1.3) / 2))
+    pad = min(128, max(6, int((row_h - fs * 1.3) / 2)))
     fs_l = max(15, int(fs * 0.85))
     fs_s = max(11, int(fs * 0.62))
     chk_r = int(fs * 1.45)
@@ -228,9 +228,9 @@ def render():
           '.sec{font-size:' + str(int(fs * 0.85)) + 'px}'
           '.meta{font-size:' + str(fs_s) + 'px}'
           '.stat .n{font-size:' + str(int(fs * 1.2)) + 'px}'
-          '.tag{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px;top:' + str(max(4, int(fs * 0.25))) + 'px}'
+          '.tag{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px;top:' + str(pad + 2) + 'px}'
           '.due,.streak{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px}'
-          '.chk{width:' + str(chk_r) + 'px;height:' + str(chk_r) + 'px;line-height:' + str(chk_r - 4) + 'px;font-size:' + str(int(chk_r * 0.55)) + 'px;top:' + str(max(3, int(fs * 0.2))) + 'px}'
+          '.chk{width:' + str(chk_r) + 'px;height:' + str(chk_r) + 'px;line-height:' + str(chk_r - 4) + 'px;font-size:' + str(int(chk_r * 0.55)) + 'px;top:' + str(pad + 1) + 'px}'
           '#colL .chk{width:' + str(chk_l) + 'px;height:' + str(chk_l) + 'px;line-height:' + str(chk_l - 4) + 'px;font-size:' + str(int(chk_l * 0.55)) + 'px}'
           '.row.todo{padding-right:' + str(chk_r + 14) + 'px}'
           '#colL .row{padding-right:' + str(chk_l + 14) + 'px}'
