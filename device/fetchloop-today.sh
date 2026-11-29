@@ -58,8 +58,13 @@ while true; do
       PREV=$(cat "$HASH" 2>/dev/null)
       if [ "$SIG" != "$PREV" ]; then
         printf '%s' "$UP" > "$UPF"
-        if curl -s -m 10 -X POST "http://$MAC/done" -H "Content-Type: application/json" --data-binary @"$UPF" > /dev/null 2>&1; then
+        RESP=$(curl -s -m 10 -X POST "http://$MAC/done" -H "Content-Type: application/json" --data-binary @"$UPF" 2>/dev/null)
+        if printf '%s' "$RESP" | grep -q '"ok":true'; then
+          # 双向确认：Mac 收妥（queued>=0）才在本地销账，防止死循环重报
           echo "$SIG" > "$HASH"
+          CLN=/tmp/kindle-today-cln.sql
+          printf "DELETE FROM ItemTable WHERE key='today_pending';\n" > "$CLN"
+          cp "$LSDB" /tmp/ls-w.db 2>/dev/null && sqlite3 /tmp/ls-w.db < "$CLN" 2>/dev/null && cp /tmp/ls-w.db "$LSDB" && rm -f /tmp/ls-w.db
         fi
       fi
     fi
