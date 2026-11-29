@@ -179,12 +179,21 @@ $(function () {
       arch.items = arch.items.slice(-30);
     }
     saveArch();
-    var job = { source: $(this).data('source'), id: id, list: $(this).data('list') || '', t: Date.now() };
-    pending.push(job);
-    if (pending.length > 100) {
-      pending = pending.slice(-100);
+    var dup = false;
+    var i;
+    for (i = 0; i < pending.length; i++) {
+      if (pending[i].id === id && pending[i].source === $(this).data('source')) {
+        dup = true;
+        break;
+      }
     }
-    save('today_pending', pending);
+    if (!dup) {
+      pending.push({ source: $(this).data('source'), id: id, list: $(this).data('list') || '', t: Date.now() });
+      if (pending.length > 100) {
+        pending = pending.slice(-100);
+      }
+      save('today_pending', pending);
+    }
     $(this).toggleClass('done', true);
     $(this).find('.chk').text('\u2713');
     updateStats();

@@ -194,8 +194,14 @@ def go_fetch(tok):
             })
     return tasks
 def _log_err(msg):
+    """Append to ERR with a hard 2000-line cap (runaway retry loops once flooded 26k lines)."""
     line = time.strftime('%F %T') + ' ' + str(msg)[:200] + '\n'
     try:
+        try:
+            if os.path.getsize(ERR) > 300 * 1024:
+                os.replace(ERR, ERR + '.old')
+        except OSError:
+            pass
         with open(ERR, 'a', encoding='utf-8') as f:
             f.write(line)
     except Exception:
@@ -214,11 +220,13 @@ def _apple_mark(tid):
 
 
 def drain_doneq(creds):
-    """Drain mark-complete jobs; success moves job file to doneq/done/."""
+    """Drain mark-complete jobs; success -> doneq/done/, stale failures -> doneq/dead/."""
     if not os.path.isdir(DONEQ):
         return
     done_dir = os.path.join(DONEQ, 'done')
+    dead_dir = os.path.join(DONEQ, 'dead')
     os.makedirs(done_dir, exist_ok=True)
+    os.makedirs(dead_dir, exist_ok=True)
     for fn in sorted(os.listdir(DONEQ)):
         if not fn.endswith('.json'):
             continue
@@ -231,6 +239,13 @@ def drain_doneq(creds):
             src = str(job.get('source', ''))
             tid = str(job.get('id', ''))
             lid = str(job.get('list', ''))
+            age = time.time() - float(job.get('t') or 0)
+            if age > 86400:
+                # circuit breaker: a job older than 1 day will never succeed (e.g. dead
+                # refresh token); park it in dead/ instead of retrying forever.
+                os.replace(path, os.path.join(dead_dir, fn))
+                _log_err('doneq ' + fn + ': parked to dead/ after ' + str(int(age / 3600)) + 'h')
+                continue
             if src == 'A':
                 if not APPLE_ID_RE.match(tid):
                     os.remove(path)
