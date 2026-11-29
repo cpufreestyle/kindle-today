@@ -178,17 +178,18 @@ CSS = (
     '.stat.last{margin-right:0}'
     '.stat .n{font-size:25px;font-weight:bold}'
     '.stat .t{font-size:14px;color:#444;margin-top:1px}'
-    '.pbar{clear:both;border:2px solid #000;border-radius:6px;height:7px;margin:0 0 8px 0;overflow:hidden}'
+    '.pbar{clear:both;border:2px solid #000;border-radius:6px;height:5px;margin:0 0 8px 0;overflow:hidden}'
     '.pfill{height:100%;background:#000;width:0}'
     '.sec{clear:both;font-size:20px;font-weight:bold;margin:9px 0 2px 0;border-top:2px solid #000;padding-top:6px}'
-    '.row{clear:both;position:relative;padding:8px 48px 8px 36px;min-height:34px;line-height:1.3}'
+    '.row{clear:both;position:relative;padding:8px 48px 8px 36px;min-height:34px;line-height:1.3;border-bottom:2px solid #000}'
+    '#colL .row:last-child,#colR .row:last-child{border-bottom:none}'
     '.tag{position:absolute;left:0;top:9px;border:2px solid #000;border-radius:5px;padding:0 4px;font-size:14px;font-weight:bold;line-height:19px}'
     '.name{font-size:23px;word-break:break-all}'
     '.name.bold{font-weight:bold}'
     '.due{display:inline-block;border:2px solid #000;border-radius:6px;padding:0 6px;margin-left:8px;white-space:nowrap}'
     '.due.hot{font-weight:bold}'
     '.due.warn{background:#000;color:#fff;font-weight:bold}'
-    '.streak{display:inline-block;border:2px solid #000;border-radius:6px;padding:0 6px;margin-left:8px;white-space:nowrap}'
+    '.streak{display:inline-block;border:none;padding:0;margin-left:10px;font-weight:normal;color:#444}'
     '.chk{position:absolute;right:0;top:5px;width:32px;height:32px;border:2px solid #000;border-radius:50%;font-size:18px;line-height:30px;text-align:center}'
     '.done .chk{background:#000;color:#fff}'
     '.done .name{color:#444;text-decoration:line-through}'
@@ -218,20 +219,19 @@ def render():
     row_h = max(44, rows_budget // n_max)
     fs = max(17, min(38, int(row_h / 1.9)))
     pad = min(128, max(6, int((row_h - fs * 1.3) / 2)))
-    fs_l = max(15, int(fs * 0.85))
+    fs_l = fs
     fs_s = max(11, int(fs * 0.62))
     chk_r = int(fs * 1.45)
     chk_l = max(24, int(fs_l * 1.4))
     ov = ('<style>'
-          '.name,#colR .name{font-size:' + str(fs) + 'px}'
-          '#colL .name{font-size:' + str(fs_l) + 'px}'
+          '.name,#colR .name,#colL .name{font-size:' + str(fs) + 'px}'
           '.sec{font-size:' + str(int(fs * 0.85)) + 'px}'
           '.meta{font-size:' + str(fs_s) + 'px}'
           '.stat .n{font-size:' + str(int(fs * 1.2)) + 'px}'
           '.tag{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px;top:' + str(pad + 2) + 'px}'
-          '.due,.streak{font-size:' + str(fs_s) + 'px;line-height:' + str(fs_s + 6) + 'px}'
+          '.due,.streak{font-size:' + str(int(fs * 0.72)) + 'px;line-height:' + str(int(fs * 0.72) + 6) + 'px}'
           '.chk{width:' + str(chk_r) + 'px;height:' + str(chk_r) + 'px;line-height:' + str(chk_r - 4) + 'px;font-size:' + str(int(chk_r * 0.55)) + 'px;top:' + str(pad + 1) + 'px}'
-          '#colL .chk{width:' + str(chk_l) + 'px;height:' + str(chk_l) + 'px;line-height:' + str(chk_l - 4) + 'px;font-size:' + str(int(chk_l * 0.55)) + 'px}'
+          '#colL .chk{width:' + str(chk_l) + 'px;height:' + str(chk_l) + 'px;line-height:' + str(chk_l - 4) + 'px;font-size:' + str(int(chk_l * 0.55)) + 'px;top:' + str(pad + 1) + 'px}'
           '.row.todo{padding-right:' + str(chk_r + 14) + 'px}'
           '#colL .row{padding-right:' + str(chk_l + 14) + 'px}'
           '.row{padding-top:' + str(pad) + 'px;padding-bottom:' + str(pad) + 'px}'
